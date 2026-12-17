@@ -41,7 +41,9 @@ app.post('/api/notas', (req, res) => {
   if (typeof texto !== 'string' || texto.trim() === '') {
     return res.status(400).json({ error: 'El texto es obligatorio' });
   }
+  // El ? se llena con el valor por separado (ver "¿Por qué el ?" más abajo)
   const resultado = db.prepare('INSERT INTO notas (texto) VALUES (?)').run(texto.trim());
+  // lastInsertRowid = el id que SQLite le acaba de asignar
   const nota = db.prepare('SELECT * FROM notas WHERE id = ?').get(resultado.lastInsertRowid);
   res.status(201).json(nota);
 });

@@ -19,7 +19,7 @@ app.get('/api/notas', (req, res) => {
 
 // Guardar una
 app.post('/api/notas', (req, res) => {
-  const texto = req.body?.texto;
+  const texto = req.body?.texto; // ?. evita que falle si no llega cuerpo
   if (typeof texto !== 'string' || texto.trim() === '') {
     return res.status(400).json({ error: 'El texto es obligatorio' });
   }
@@ -30,7 +30,7 @@ app.post('/api/notas', (req, res) => {
 
 // Borrar una
 app.delete('/api/notas/:id', (req, res) => {
-  const id = Number(req.params.id);
+  const id = Number(req.params.id); // :id llega como texto ('3'); lo pasamos a número
   const nota = notas.find((n) => n.id === id);
   if (!nota) {
     return res.status(404).json({ error: `No existe una nota con id ${req.params.id}` });
